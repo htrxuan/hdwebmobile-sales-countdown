@@ -1,8 +1,8 @@
 === HDWebmobile Sales Countdown ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, countdown, sale timer, scarcity, stock countdown
-Requires at least: 6.9
+Tags: countdown, sale timer, scarcity, stock countdown, countdown timer
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sale countdown timers and honest low-stock labels. The "only N left" figure is read live from real stock.
+Add sale countdown timers and honest low-stock labels to products. The "only N left" figure is always read live from your real stock levels.
 
 == Description ==
 
@@ -20,18 +20,17 @@ HDWebmobile Sales Countdown adds three small pieces of urgency to your store:
 * **A store-wide countdown bar** -- set an end time and a line of text; the bar shows the countdown and hides itself when the time passes.
 * **A low-stock label** -- "Only 3 left in stock" on products with managed stock at or below a threshold you choose.
 
-= Security by design =
-Countdown and scarcity plugins are a recurring home for two problems, and this plugin is built so neither can happen:
-
-* **No stored XSS from a timer label.** Every label and every piece of text is set only on the plugin's settings page, saved through WordPress's own Settings API (which enforces the `manage_options` capability and a nonce), sanitised with `sanitize_text_field()`, and printed with `esc_html()`/`esc_attr()`. There is no rich-text field, and nothing a shopper submits is ever displayed. The countdown itself ticks in a small script that only reads a numeric timestamp from a `data-` attribute and only writes `element.textContent` -- it never assigns `innerHTML` and never inserts markup.
-* **No fake scarcity.** The "only N left" number is always `WC_Product::get_stock_quantity()` -- WooCommerce's real, current stock. It is never a number an admin types in or a value carried in a request. If a product isn't managing stock, allows backorders, or is a variable parent, no count is shown at all.
-
 = Key Features =
 * Per-product sale countdown, driven by WooCommerce's own "Sale price dates"
 * Optional store-wide countdown bar with your own end time and text
 * Live low-stock label with a configurable threshold and label template ({n} = real stock)
 * Works on the classic product template and block-based product templates
 * No custom database table, no AJAX, no front-end input
+
+= Technical & Security Highlights =
+* **Safe labels.** Timer text is set only on the settings page, cleaned on save and escaped on display.
+* **Real stock only.** The "only N left" number is always the product's real WooCommerce stock. If stock is not managed, no number is shown.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
 
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-sales-countdown/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-sales-countdown/) first so it can be fixed.
@@ -41,6 +40,20 @@ If it helps your site, please consider [leaving an honest review on WordPress.or
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-sales-countdown` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Go to **WooCommerce > HDWebmobile > Sales Countdown** to set your labels, threshold, and (optionally) a store-wide countdown.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+It does not change the Cart or Checkout, so it works with either.
+
+= Will it work with my theme? =
+It works on the classic product template and on block-based product templates.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
