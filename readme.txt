@@ -35,6 +35,10 @@ HDWebmobile Sales Countdown adds three small pieces of urgency to your store:
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-sales-countdown/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-sales-countdown/) first so it can be fixed.
 
+== External services ==
+
+This plugin can connect to the WordPress.org Plugin Directory API (api.wordpress.org), but only after an administrator clicks "Look up on WordPress.org" on the WooCommerce > HDWebmobile page. The lookup asks which plugins by the author "htrxuan" are listed on WordPress.org, so newly released HDWebmobile plugins can be installed from that page. It runs at most twice a day, only while an administrator who can install plugins views that page, and it can be turned off again with "Stop looking up". The request contains only the author name, plus the information WordPress sends with every request (your site's address and WordPress version in the user agent). No store, order or customer data is sent. WordPress.org privacy policy: https://wordpress.org/about/privacy/
+
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-sales-countdown` directory, or install the plugin through the WordPress plugins screen directly.
@@ -53,7 +57,7 @@ It does not change the Cart or Checkout, so it works with either.
 It works on the classic product template and on block-based product templates.
 
 = Does it send data to external services? =
-No. It makes no remote requests and includes no tracking. Everything stays on your site.
+No store, order or customer data is sent anywhere, and there is no tracking. The only remote request is an optional WordPress.org plugin lookup that an administrator can turn on; see the External services section.
 
 == How to Use ==
 
